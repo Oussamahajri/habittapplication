@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ascend Habits</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Ascend Habits</h1>
+    <div id="user-info">
+      <span id="level">Level 1</span>
+      <div id="xp-bar">
+        <div id="xp-fill"></div>
+        <span id="xp-text">0/100 XP</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="screen active">
+      <div id="quote" class="card"></div>
+      <div id="streak" class="card">
+        <h2>🔥 Current Streak</h2>
+        <div id="streak-count">0 days</div>
+      </div>
+      <div id="habits-list" class="card">
+        <h2>Today's Habits</h2>
+        <div id="habits-container"></div>
+      </div>
+    </section>
+
+    <section id="add" class="screen">
+      <div class="card">
+        <h2>Add New Habit</h2>
+        <form id="add-habit-form">
+          <input type="text" id="habit-name" placeholder="Habit name" required>
+          <div id="icon-selector">
+            <span>Choose icon:</span>
+            <div class="icons">
+              <span class="icon" data-icon="💧">💧</span>
+              <span class="icon" data-icon="🏃">🏃</span>
+              <span class="icon" data-icon="📚">📚</span>
+              <span class="icon" data-icon="🧘">🧘</span>
+              <span class="icon" data-icon="🍎">🍎</span>
+            </div>
+          </div>
+          <div id="frequency-selector">
+            <span>Frequency:</span>
+            <label><input type="radio" name="frequency" value="daily" checked> Daily</label>
+            <label><input type="radio" name="frequency" value="weekly"> Weekly</label>
+          </div>
+          <button type="submit" class="btn-primary">Add Habit</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="stats" class="screen">
+      <div class="card">
+        <h2>Statistics</h2>
+        <div id="weekly-chart">
+          <h3>Weekly Progress</h3>
+          <div class="chart"></div>
+        </div>
+        <div id="monthly-summary">
+          <h3>Monthly Summary</h3>
+          <div class="summary-stats"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="profile" class="screen">
+      <div class="card">
+        <h2>User Profile</h2>
+        <div id="profile-content">
+          <div id="profile-avatar"></div>
+          <div id="profile-info">
+            <div class="profile-field">
+              <label for="profile-name">Name:</label>
+              <input type="text" id="profile-name" placeholder="Enter your name">
+            </div>
+            <div class="profile-field">
+              <label for="profile-email">Email:</label>
+              <input type="email" id="profile-email" placeholder="Enter your email">
+            </div>
+            <div class="profile-field">
+              <label for="profile-location">Location:</label>
+              <input type="text" id="profile-location" placeholder="Enter your location">
+            </div>
+          </div>
+          <div id="profile-actions">
+            <button class="btn-primary" onclick="saveProfile()">Save Profile</button>
+            <button class="btn-secondary" onclick="resetProfile()">Reset</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav id="bottom-nav">
+    <div id="nav-indicator"></div>
+    <button class="nav-btn active" data-screen="home">🏠 Home</button>
+    <button class="nav-btn" data-screen="add">➕ Add</button>
+    <button class="nav-btn" data-screen="stats">📊 Stats</button>
+    <button class="nav-btn" data-screen="profile">👤 Profile</button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
